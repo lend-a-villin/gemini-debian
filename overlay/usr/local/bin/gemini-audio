@@ -25,9 +25,11 @@
 #    Its 'Speaker Switch' control is what PipeWire's Headphones port turns
 #    off. With it off the kernel also keeps the codec's headphone chain
 #    running at idle ("HP Idle"), so the jack stays silent between sounds
-#    instead of buzzing (gemini-nixos 48003ea). No jack detection: on the
-#    Speakers port, speakers and jack both play, and the jack can buzz
-#    between sounds.
+#    instead of buzzing (gemini-nixos 48003ea). On the Speakers port,
+#    speakers and jack both play, and the jack can buzz between sounds.
+#  - Jack detection: with the mt6351-accdet kernel module loaded,
+#    gemini-jack-follow (user service) runs `gemini-audio headphone` on plug
+#    and `gemini-audio speaker` on unplug. Without it, nothing is automatic.
 set -u
 CARD=0
 

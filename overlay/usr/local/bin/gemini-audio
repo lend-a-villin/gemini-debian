@@ -66,6 +66,15 @@ case "${1:-}" in
             status)    want=$cur ;;
         esac
         [ "$want" = "$cur" ] || pactl set-sink-port "$S" "$want" || exit 1
+        # The card runs with api.alsa.soft-mixer (51-gemini-soft-mixer.conf), so
+        # PipeWire no longer touches the codec controls: switch the speaker
+        # amps here (on for Speakers, off for Headphones: jack only, no buzz).
+        case "$want" in
+            analog-output-speaker)    sw=on ;;
+            analog-output-headphones) sw=off ;;
+            *)                        sw= ;;
+        esac
+        [ -z "$sw" ] || amixer -q -c "$CARD" cset name='Speaker Switch' "$sw" || true
         case "$want" in
             analog-output-speaker)    echo "output: speaker" ;;
             analog-output-headphones) echo "output: headphone" ;;
